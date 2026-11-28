@@ -1,0 +1,8 @@
+@Library('synventis') _
+
+dockerImagePipeline(
+  org: 'celements',
+  image: 'celements-static',
+  appDir: 'celements-static',
+  mode: 'node'
+)

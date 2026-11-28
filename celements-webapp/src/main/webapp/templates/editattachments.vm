@@ -1,0 +1,3 @@
+#set($spaceName = $doc.getSpace())
+#set($docName = $doc.getName())
+$response.sendRedirect("/app/cel/admin/PageAttachments/${spaceName}/${docName}")

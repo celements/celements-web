@@ -1,0 +1,14 @@
+services:
+  webserver:
+    image: celements-webapp
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        MAVEN_CACHE_BUST: "${MAVEN_CACHE_BUST:-none}"
+      secrets:
+        - mvnsettings
+
+secrets:
+  mvnsettings:
+    file: ./mvn-settings.xml
