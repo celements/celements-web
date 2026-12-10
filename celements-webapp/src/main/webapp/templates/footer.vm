@@ -2,7 +2,6 @@
 <div id="footerglobal" class="layoutsection">
 <div class="minwidth"></div>
 <hr/>
-  <div id="xwikilicence">$!copyright</div>
   <div id="celementsplatformversion">celements platfom-$services.celementsweb.getVersion("celements-web")</div>
   #set($appName = $services.celementsweb.getCelementsMainAppName())
   #if("$!appName" != '')
@@ -14,8 +13,23 @@
     #set($appVersion = $!{services.celementsweb.getCelementsWebCoreVersion()})
   #end
   #if("$!appVersion" != '')
-  <div id="appversion">$appVersion</div>
+  <div id="appversion">$!appVersion</div>
   #end
+  <div class="node_info">
+    NODE: <span class="server_node">$!services.celementsweb.nodeName</span>
+  | FES: <span class="fes_node"></span>
+  </div>
+  <script>
+  (() => {
+    const elem = document.querySelector('#footerglobal .node_info .fes_node');
+    const fesNode = window?.performance
+        ?.getEntriesByType?.('navigation')?.[0]
+        ?.serverTiming?.find(x => x.name === 'fes')
+        ?.description;
+    if (elem && fesNode) elem.textContent = fesNode;
+  })();
+  </script>
+  <div id="xwikilicence">$!copyright</div>
 <hr/>
 </div>
 #end

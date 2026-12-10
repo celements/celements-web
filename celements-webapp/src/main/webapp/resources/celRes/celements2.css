@@ -137,6 +137,9 @@ body > div#celements2_menu_bar {
   font-size: 13px;
   display: flex;
   align-items: center;
+  .node_info span {
+    font-weight: bold;
+  }
 }
 #celements2_menu_bar_header {
   margin-right: 25px;
