@@ -136,13 +136,21 @@ Global header
 Space header, footer
 ---------------------------------------
 */
-#headerspace,
-#footerglobal {
+#headerspace {
   height: 1.5em;
 }
 #footerglobal {
-  padding: 1em 0px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em 1em;
+  min-height: 1.5em;
+  padding: 1em 5px;
   text-align: center;
+  .node_info span {
+    font-weight: bold;
+  }
 }
 
 #headerspace hr,
@@ -203,17 +211,8 @@ Space header, footer
 #headerspace {
   clear: both;
 }
-#xwikilicence {
-  float: right;
-  clear: right;
-  margin-right: 5px;
-}
 #xwikidocinfo {
   width: 100%;
-}
-#celementsplatformversion {
-  float: left;
-  margin-left: 5px;
 }
 /*
 ---------------------------------------

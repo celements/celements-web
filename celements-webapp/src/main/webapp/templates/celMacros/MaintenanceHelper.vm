@@ -1,5 +1,6 @@
-#if($xwiki.hasAdminRights())
-  #set($url = $services.url.getURL($doc.documentReference, 'view', 'xpage=overlay&conf=MaintenanceHelper'))
+#if($services.rightsAccess.isAdmin())
+  #set($query = "xpage=overlay&conf=MaintenanceHelper&skin=$!escapetool.url($request.skin)")
+  #set($url = $services.url.getURL($doc.documentReference, 'view', $query))
   <div id="maintenanceHelper">
     <h1>Helper for maintenance tasks</h1>
     <p><b>Node:</b> $!services.celementsweb.nodeName</p>
@@ -62,6 +63,7 @@
       <li><form action="$!services.url.getURL($doc.documentReference)">
         <input type="hidden" name="xpage" value="overlay">
         <input type="hidden" name="conf" value="MaintenanceHelper">
+        <input type="hidden" name="skin" value="$!escapetool.xml($request.skin)">
         <input type="hidden" name="lucene" value="rebuild">
         <input type="hidden" name="mode" value="wiki">
         <input type="text" name="wiki" value="$!context.database">
@@ -70,6 +72,7 @@
       <li><form action="$!services.url.getURL($doc.documentReference)">
         <input type="hidden" name="xpage" value="overlay">
         <input type="hidden" name="conf" value="MaintenanceHelper">
+        <input type="hidden" name="skin" value="$!escapetool.xml($request.skin)">
         <input type="hidden" name="lucene" value="rebuild">
         <input type="hidden" name="mode" value="space">
         <input type="text" name="space" value="Content">
