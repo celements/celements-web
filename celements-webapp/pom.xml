@@ -268,6 +268,11 @@
       <groupId>com.celements</groupId>
       <artifactId>celements-filebase</artifactId>
     </dependency>
+    <dependency>
+      <groupId>com.celements</groupId>
+      <artifactId>celements-s3</artifactId>
+      <version>7.0-SNAPSHOT</version>
+    </dependency>
 
     <!-- Spring -->
     <dependency>
@@ -373,11 +378,19 @@
   </dependencies>
   <dependencyManagement>
     <dependencies>
-      <!-- Force the newer JTA for old Hibernate transitive -->
       <dependency>
         <groupId>javax.transaction</groupId>
         <artifactId>jta</artifactId>
         <version>1.1</version>
+      </dependency>
+      <!--
+        aws-sdk internal conflict because they don't enforce dependency convergence, see
+        https://github.com/aws/aws-sdk-java-v2/issues/2669
+      -->
+      <dependency>
+        <groupId>org.apache.httpcomponents</groupId>
+        <artifactId>httpcore</artifactId>
+        <version>4.4.16</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
