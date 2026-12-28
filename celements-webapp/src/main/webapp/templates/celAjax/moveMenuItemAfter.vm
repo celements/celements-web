@@ -20,7 +20,7 @@
   #end
   
   #if($services.treeNode.isTreeNode($moveDocRef))
-    $services.celementsweb.moveTreeDocAfter($moveDocRef, $insertAfterDocRef)
+    $services.treeNode.moveTreeDocAfter($moveDocRef, $insertAfterDocRef)
   #end
 #end
 

@@ -3,7 +3,7 @@
 ## tag_space - space containging the tag documents
 ## save - '1' to save changes, else != '1'
 <link rel="stylesheet" media="all" type="text/css" href="$celementsweb.getSkinFile(':celRes/filebasetags.css', 'skin')" />
-#set($helpNav = $celementsweb.createNavigation())
+#set($helpNav = $services.treeNode.getEmptyNavigation())
 #macro(addDocument)
   #if($context.getUser() != 'XWiki.XWikiGuest')
     #foreach($attachment in $attachmentDoc.getAttachmentList())

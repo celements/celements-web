@@ -20,7 +20,7 @@
 #set($all_doc_filter_id = "all_doc_filter_id")
 
 #if($context.getUser() != 'XWiki.XWikiGuest')
-#set($helpNav = $celementsweb.createNavigation())
+#set($helpNav = $services.treeNode.getEmptyNavigation())
 
 ## imports
 <link rel="stylesheet" type="text/css" href="$services.celementsweb.getSkinFile(':celRes/mediaLib/celements2medialib.css')" />

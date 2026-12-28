@@ -7,7 +7,7 @@
   #set($pageTitle = $services.celementsweb.getDocHeaderTitle($resultRef))
   #set($pageLink = $xwiki.getURL($resultRef))
   #set($linkTarget = '_self')
-  #set($parentDocRefList = $xwiki.celementsweb.getDocumentParentsDocRefList($resultRef, false))
+  #set($parentDocRefList = $services.webUtils.getDocumentParentsDocRefList($resultRef, false))
   #set($resultDate = $resultDoc.getDate())
 #elseif("$!resultRef.getType()" == "ATTACHMENT")
   #set($resultAtt = $services.webUtils.getAttachment($resultRef))

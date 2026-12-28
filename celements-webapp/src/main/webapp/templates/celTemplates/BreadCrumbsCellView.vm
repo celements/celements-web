@@ -1,9 +1,9 @@
-#set($helpNav = $xwiki.celementsweb.createNavigation())
+#set($helpNav = $services.treeNode.getEmptyNavigation())
 #set($delim = $msg.get('cel_breadcrumbs_delimiter'))
 #if("$!delim" == 'cel_breadcrumbs_delimiter')
   #set($delim = '')
 #end
-#set($parentRefList = $xwiki.celementsweb.getDocumentParentsDocRefList($doc.documentReference, true))
+#set($parentRefList = $services.webUtils.getDocumentParentsDocRefList($doc.documentReference, true))
 <div class="cel_breadCrumbs">
   <ul>
 #foreach($theDocRef in $util.reverseList($parentRefList))

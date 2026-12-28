@@ -2,7 +2,7 @@
 $jsonBuilder.openArray()
 #set($docRef = $doc.getDocumentReference())
 #set($parent = $services.model.serialize($docRef, 'local'))
-#set($helpNav = $celementsweb.createNavigation())
+#set($helpNav = $services.treeNode.getEmptyNavigation())
 $helpNav.loadConfigFromDoc($docRef)
 #set($menuSpace = "${helpNav.getMenuSpace()}-$docRef.getName()")
 #foreach($subSlideNode in $celementsweb.getSubNodesForParent($parent, $menuSpace))

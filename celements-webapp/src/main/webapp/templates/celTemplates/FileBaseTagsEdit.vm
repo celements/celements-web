@@ -1,4 +1,4 @@
-#set($helpNav = $xwiki.celementsweb.createNavigation())
+#set($helpNav = $services.treeNode.getEmptyNavigation())
 #set($space = $request.get('source_space'))
 #if($space.indexOf('.') > 0)
   #set($space = $space.substring(0, $space.indexOf('.')))

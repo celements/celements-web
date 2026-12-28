@@ -3,7 +3,7 @@
 #set($menuItemObj = $menuItemDoc.getObject('Celements2.MenuItem'))
 #if("$!menuItemObj" != '')
 #if("$!helpNav" == '')
-#set($helpNav = $xwiki.celementsweb.createNavigation())
+#set($helpNav = $services.treeNode.getEmptyNavigation())
 #end
 #set($nextMenuItemFullName = $helpNav.getNextMenuItemFullName($menuItemObj))
 #if(("$nextMenuItemFullName" != '') && $xwiki.exists("$nextMenuItemFullName"))

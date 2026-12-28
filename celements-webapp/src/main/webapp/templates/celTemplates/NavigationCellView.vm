@@ -2,7 +2,7 @@
 #set($createdNav = $injectedNavigationObject)
 #set($injectedNavigationObject = '')
 #else
-#set($createdNav = $services.treeNode.createNavigation())
+#set($createdNav = $services.treeNode.getEmptyNavigation())
 $createdNav.loadConfigFromDoc($celldoc.documentReference)
 #end
 #if("$!overwriteNavPresentationType" != '')

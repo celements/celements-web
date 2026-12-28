@@ -10,7 +10,7 @@
 $!services.metatag.collectHeaderTags()
 $!services.metatag.displayCollectedMetaTags()
 </head>
-#set($docRefList = $celementsweb.getDocumentParentsDocRefList($doc.documentReference, true))
+#set($docRefList = $services.webUtils.getDocumentParentsDocRefList($doc.documentReference, true))
 #if($docRefList.isEmpty())
   #set($docRefList = [$doc.documentReference])
 #end
