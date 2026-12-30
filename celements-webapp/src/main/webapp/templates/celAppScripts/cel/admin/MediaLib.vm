@@ -1,4 +1,5 @@
 <link rel="stylesheet" media="all" type="text/css" href="$services.celementsweb.getSkinFile(':celRes/userAdmin/main.css', 'file')" />
+<link rel="stylesheet" media="all" type="text/css" href="$services.celementsweb.getSkinFile(':celRes/font-awesome-v6/css/all.css', 'file')" />
 #set($jsService = $services.javascript)
 #set($extJsParamSync = $!jsService.createExtJSParam().setAction('file'))
 $!jsService.includeExtJsFile($extJsParamSync.setJsFile(':celJS/tailwind/tailwind.js'))
@@ -13,7 +14,11 @@ $!jsService.includeExtJsFile($extJsParamSync.setJsFile(':celJS/tailwind/tailwind
   <div class="cel_cell" id="content">
     <div class="cel_cell" id="titleWrapper">
       <h1 class="cel_cell">Datei Manager</h1>
-      <div class="cel_cell"><a href="/"><i class="fa fa-xmark"></i></a></div>
+      <div class="cel_cell">
+        <a href="/" aria-label="$escapetool.xml($adminMsg.get('cel_close'))">
+          <i class="fa fa-xmark" aria-hidden="true"></i>
+        </a>
+      </div>
     </div>
     <cel-admin data-locale="de" data-local-dev="false"></cel-admin>
   </div>
